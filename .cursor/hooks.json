@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "python3 .cursor/hooks/orc_session_start.py"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python3 .cursor/hooks/orc_enforce_delegation.py",
+        "matcher": "Shell|Write|StrReplace|Delete|EditNotebook"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "python3 .cursor/hooks/orc_audit.py",
+        "matcher": "orc_low|orc_medium|orc_high"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "python3 .cursor/hooks/orc_audit.py",
+        "matcher": "orc_low|orc_medium|orc_high"
+      }
+    ]
+  }
+}

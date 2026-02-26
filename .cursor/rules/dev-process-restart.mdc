@@ -1,0 +1,24 @@
+---
+description: Prevent duplicate dev servers; reuse or restart existing process
+alwaysApply: true
+---
+
+# Dev Process Reuse and Restart
+
+- Before starting any long-running dev command (`npm run dev`, `expo start`, `tsx watch`, etc.), check existing terminal sessions and current listening ports first.
+- If the same service is already running and healthy, reuse that process and inspect its output instead of launching another one.
+- If the service is stale, unhealthy, or the user asks for a restart, stop the existing process first, then start it again.
+- Do not port-hop to avoid conflicts. Keep canonical ports unless the user explicitly asks for a different one.
+
+## Canonical Service Ports (Clue Rush)
+
+- Backend: `8000`
+- Mobile web (Expo): `8081`
+- Marketing site (Next.js): `3000`
+
+## Restart Sequence
+
+1. Detect matching running process and/or listening port.
+2. Terminate the existing process cleanly (or force kill if needed).
+3. Start one fresh instance on the canonical port.
+4. Verify startup success by checking port listening state (and health endpoint when available).

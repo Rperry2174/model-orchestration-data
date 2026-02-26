@@ -1,0 +1,12 @@
+# Audit log — may contain prompt/response previews from conversations
+.cursor/orc_audit_log.jsonl
+
+# Learned patterns — generated from audit log, may reference private prompts
+.cursor/skills/orc_learning/orc_learned_patterns.md
+
+# OS files
+.DS_Store
+
+# Environment files
+.env
+.env.*

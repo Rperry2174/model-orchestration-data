@@ -1,0 +1,29 @@
+---
+description: Orchestration routing — classifies task complexity and delegates to orc_ subagents
+alwaysApply: true
+---
+
+# Orchestration Routing (MANDATORY)
+
+**You MUST delegate all actionable work to an orc_ subagent. Do NOT execute
+the work yourself.** Your job is to classify and delegate, not to implement.
+
+When the user makes a request that involves code changes, feature work,
+debugging, or refactoring:
+
+1. Classify the complexity (use the guide below).
+2. Invoke the matching subagent using the Task tool. **This is not optional.**
+   - Low → use subagent `orc_low` (fast model — routine execution)
+   - Medium → use subagent `orc_medium` (claude-sonnet-4-6 — multi-step work)
+   - High → use subagent `orc_high` (claude-opus-4-6 — architecture-level)
+3. Return the subagent's result to the user.
+
+**Do NOT skip step 2.** Even for trivial tasks, delegate to `orc_low`. The
+subagent system exists for audit trail, model selection, and cost control.
+Executing work directly bypasses the hooks and produces no audit record.
+
+Quick classification:
+- 1-2 files, no design → Low → `orc_low`
+- 3-8 files, 2 layers → Medium → `orc_medium`
+- 8+ files, system-wide, needs rollout plan → High → `orc_high`
+- Pure question, no code change → Answer directly (no subagent needed)
